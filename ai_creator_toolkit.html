@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Creator System — Free Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf8;
+    --cream: #f5f3ee;
+    --accent: #c8f135;
+    --accent-dark: #9ab820;
+    --gray: #8a8a82;
+    --mid: #2a2a28;
+    --border: rgba(255,255,255,0.08);
+    --card: #131312;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,241,53,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(200,241,53,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,241,53,0.1);
+    border: 1px solid rgba(200,241,53,0.25);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--gray);
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+
+  /* NAV DOTS */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav a:hover {
+    color: var(--white);
+    border-bottom-color: var(--accent);
+  }
+
+  .nav-num {
+    font-size: 10px;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 60px;
+    border-bottom: 1px solid var(--border);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(200,241,53,0.2);
+    max-width: 60px;
+  }
+
+  .section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-intro {
+    color: var(--gray);
+    font-size: 16px;
+    max-width: 580px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* STEP CARDS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .step:hover {
+    border-color: rgba(200,241,53,0.2);
+  }
+
+  .step::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(200,241,53,0.08);
+    border: 1px solid rgba(200,241,53,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .step-time {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .step-body {
+    color: rgba(250,250,248,0.7);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  /* PROMPT BLOCKS */
+  .prompt-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(200,241,53,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    position: relative;
+  }
+
+  .prompt-label {
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .prompt-text {
+    font-family: 'DM Sans', monospace;
+    font-size: 13px;
+    color: rgba(250,250,248,0.85);
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  .prompt-text em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* TOOL GRID */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .tool-card:hover {
+    border-color: rgba(200,241,53,0.25);
+    transform: translateY(-2px);
+  }
+
+  .tool-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .tool-price {
+    font-size: 11px;
+    background: rgba(200,241,53,0.1);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 100px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tool-use {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .tool-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    background: var(--gray);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* SCHEDULE TABLE */
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .day-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .day-task {
+    font-size: 11px;
+    color: rgba(250,250,248,0.6);
+    line-height: 1.5;
+  }
+
+  .day-card.active {
+    border-color: rgba(200,241,53,0.3);
+    background: rgba(200,241,53,0.04);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid rgba(200,241,53,0.4);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .check-text {
+    font-size: 14px;
+    color: rgba(250,250,248,0.75);
+    line-height: 1.5;
+  }
+
+  .check-text strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(200,241,53,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .footer-cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .footer-cta p {
+    color: var(--gray);
+    font-size: 16px;
+    max-width: 460px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: #d4f54a;
+    transform: translateY(-1px);
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: rgba(200,241,53,0.06);
+    border: 1px solid rgba(200,241,53,0.2);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .highlight-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .highlight p {
+    font-size: 14px;
+    color: rgba(250,250,248,0.75);
+    line-height: 1.7;
+  }
+
+  /* NUMBERED LIST */
+  .num-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .num-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+
+  .num-content {
+    flex: 1;
+  }
+
+  .num-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .num-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .hero, .section, .footer-cta { padding: 60px 24px; }
+    .nav { padding: 0 24px; }
+    .schedule { grid-template-columns: repeat(4, 1fr); }
+    .hero-stats { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Free Toolkit · AI Creator System</div>
+  <h1>Create a week of content<br>in <em>under 2 hours.</em></h1>
+  <p class="hero-sub">The exact AI system I use to script, film, edit, repurpose, and schedule content — with every prompt included. Copy and use it today.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">2hrs</span>
+      <span class="stat-label">Full week of content</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">AI tools used</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Copy-paste prompts</span>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#system"><span class="nav-num">01</span> The System</a>
+  <a href="#prompts"><span class="nav-num">02</span> Prompts</a>
+  <a href="#tools"><span class="nav-num">03</span> Tool Stack</a>
+  <a href="#schedule"><span class="nav-num">04</span> Weekly Schedule</a>
+  <a href="#repurpose"><span class="nav-num">05</span> Repurposing</a>
+  <a href="#checklist"><span class="nav-num">06</span> Checklist</a>
+</nav>
+
+<!-- SECTION 1: THE SYSTEM -->
+<section class="section" id="system">
+  <div class="section-label">01 — The System</div>
+  <h2>How it works</h2>
+  <p class="section-intro">Five steps, one sitting. Sunday afternoon you run through this and the whole week is done before Monday starts.</p>
+
+  <div class="steps">
+    <div class="step" data-num="1">
+      <div class="step-header">
+        <div class="step-icon">💡</div>
+        <div>
+          <div class="step-title">Ideation — Generate 30 ideas in 5 minutes</div>
+          <div class="step-time">⏱ 5 min</div>
+        </div>
+      </div>
+      <p class="step-body">Open Claude. Paste your context prompt (below). Generate 30 content ideas instantly. Pick 3. You now have your week planned.</p>
+      <div class="prompt-block">
+        <div class="prompt-label">📋 Copy this prompt exactly</div>
+        <div class="prompt-text">You are a content strategist for a personal brand creator in the <em>[your niche]</em> space. My audience is <em>[describe your audience]</em> — creators who want to use AI to grow faster.
+
+Generate 30 short-form video ideas (under 60 seconds) that are specific, counterintuitive, and immediately useful. Each idea should make someone think "I need to watch this right now."
+
+Format: Hook sentence + what the video teaches + why it performs well.
+
+Focus on: AI workflows, behind-the-scenes builds, before/after results, uncomfortable truths about content creation.</div>
+      </div>
+    </div>
+
+    <div class="step" data-num="2">
+      <div class="step-header">
+        <div class="step-icon">✍️</div>
+        <div>
+          <div class="step-title">Scripting — Full scripts in 10 minutes</div>
+          <div class="step-time">⏱ 10 min per script</div>
+        </div>
+      </div>
+      <p class="step-body">Take your 3 ideas from step 1. Run each one through the script prompt below. Edit for your voice — don't post AI scripts word for word. The AI gets you 80% there in 30 seconds. You add the personal story and the specificity.</p>
+      <div class="prompt-block">
+        <div class="prompt-label">📋 Script generation prompt</div>
+        <div class="prompt-text">Write a 45-second short-form video script about: <em>[your idea from step 1]</em>
+
+Structure it exactly like this:
+- Hook (0–5s): Pattern interrupt. Never close the loop. Make them need to keep watching.
+- Point (5–15s): One single idea. One sentence. Direct.
+- Proof (15–35s): Show the evidence. Specific numbers, specific results, specific steps.
+- Perspective (35–42s): The emotional gut punch — why this matters.
+- CTA (42–45s): Ask them to follow. One ask only.
+
+My voice is: direct, unfiltered, peer-to-peer. I'm figuring this out live — not teaching from authority. Write like the realest person in the room. No fluff. No "in today's video."
+
+Word count: 100–120 words max.</div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">📋 Hook generator (run this separately for 10 hook options)</div>
+        <div class="prompt-text">Generate 10 different hooks for a video about: <em>[your topic]</em>
+
+Each hook must:
+- Be under 8 words
+- Never start with "I"
+- Create a question in the viewer's mind without answering it
+- Target one of these emotions: curiosity, validation, controversy, aspiration, or fear
+
+Format as a numbered list. No explanations.</div>
+      </div>
+    </div>
+
+    <div class="step" data-num="3">
+      <div class="step-header">
+        <div class="step-icon">🎬</div>
+        <div>
+          <div class="step-title">Filming — Batch all 3 videos in one session</div>
+          <div class="step-time">⏱ 45 min</div>
+        </div>
+      </div>
+      <p class="step-body">Film all three in one session. Same outfit if they're different topics. Change the background slightly between videos. Don't re-film the same line more than twice — authenticity > perfection. One good take beats three polished ones for short form.</p>
+      <div class="highlight">
+        <div class="highlight-title">B-roll checklist for cinematic videos</div>
+        <p>Laptop screen recording of the AI tool working → Hands typing → Phone showing the finished content → Time-lapse of the editing process → Before/after side by side → Your face reacting to a result. Film 60 seconds of each. You'll use 5 seconds per clip.</p>
+      </div>
+    </div>
+
+    <div class="step" data-num="4">
+      <div class="step-header">
+        <div class="step-icon">✂️</div>
+        <div>
+          <div class="step-title">Editing — AI handles 80% of it</div>
+          <div class="step-time">⏱ 20 min per video</div>
+        </div>
+      </div>
+      <p class="step-body">CapCut for auto-captions and cuts. Opus Clip if you're repurposing longer content. Descript if you want to edit by cutting words from a transcript. Pick one and get fast at it — tool-hopping kills your output.</p>
+      <div class="num-list">
+        <div class="num-item">
+          <div class="num">01</div>
+          <div class="num-content">
+            <div class="num-title">Drop footage into CapCut</div>
+            <div class="num-desc">Auto-captions on. Bold font, centered. Remove every "um", "like", and pause longer than 0.3 seconds.</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="num">02</div>
+          <div class="num-content">
+            <div class="num-title">Cut on every sentence</div>
+            <div class="num-desc">No shot should be longer than 3 seconds on your face. Switch to b-roll every time you make a point.</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="num">03</div>
+          <div class="num-content">
+            <div class="num-title">Add music low (not loud)</div>
+            <div class="num-desc">10–15% volume max. Music is mood, not message. Never let it compete with your voice.</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="num">04</div>
+          <div class="num-content">
+            <div class="num-title">First 2 seconds are everything</div>
+            <div class="num-desc">Watch your video with no sound. If the first frame doesn't make you stop scrolling, re-edit it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" data-num="5">
+      <div class="step-header">
+        <div class="step-icon">📲</div>
+        <div>
+          <div class="step-title">Captions + Posting — AI writes it, you approve it</div>
+          <div class="step-time">⏱ 5 min per post</div>
+        </div>
+      </div>
+      <p class="step-body">Never write captions from scratch. Run the prompt below, edit one line to make it yours, post it. Done.</p>
+      <div class="prompt-block">
+        <div class="prompt-label">📋 Caption prompt</div>
+        <div class="prompt-text">Write an Instagram caption for a video about: <em>[topic]</em>
+
+Structure:
+Line 1: Mirror the video hook — make them want to watch
+Line 2–3: What they're about to learn in one sentence
+Line 4: Engagement question (not "what do you think?" — something specific)
+Line 5: 5 hashtags relevant to AI, creators, and personal brand building
+
+Tone: Peer talking to peer. Direct. No emojis except one max. No "drop a comment below."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: MASTER PROMPTS -->
+<section class="section" id="prompts">
+  <div class="section-label">02 — Prompts</div>
+  <h2>The master prompt vault</h2>
+  <p class="section-intro">Set these up in Claude once. Run them every week. These are the exact prompts that replace hours of blank-page staring.</p>
+
+  <div class="prompt-block">
+    <div class="prompt-label">🧠 Context prompt — paste this at the start of every Claude session</div>
+    <div class="prompt-text">You are my personal content strategist. Here's my context:
+
+Creator type: Personal brand creator teaching other creators how to use AI
+Audience: Creators aged 18–35 who want to grow faster using AI tools but don't know where to start
+Platform focus: Instagram Reels (primary), TikTok, YouTube Shorts
+Content pillars: AI workflows, tool builds, before/after results
+Voice: Direct, unfiltered, peer-to-peer — I'm figuring this out live, not teaching from authority
+Goal: Every piece of content should make someone save it, share it, or DM me
+
+Keep this context for our entire session.</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-label">📅 Weekly content calendar prompt</div>
+    <div class="prompt-text">Using my context, generate a full week of Instagram content:
+
+- 3 Reels (with hook, topic, and key point for each)
+- 2 Story sequences (5 slides each, interactive)
+- 1 carousel post (8 slides, topic + slide-by-slide outline)
+
+Make every piece of content standalone valuable. Someone who sees only one post should get enough value to follow me.
+
+Current week's theme: <em>[optional: add a theme like "AI for scripting" or leave blank]</em></div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-label">🔄 Content repurposing prompt</div>
+    <div class="prompt-text">I just made a video about: <em>[paste your script or describe the video]</em>
+
+Turn this into:
+1. A Twitter/X thread (8 tweets, hook tweet + 6 value tweets + CTA tweet)
+2. A LinkedIn post (professional angle, same core idea)
+3. 3 Story slides with text-based key points
+4. An email newsletter intro paragraph (2–3 sentences, drives them to watch the video)
+
+Keep the same core insight but adapt the format and tone for each platform.</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-label">💬 DM response prompt (for when someone comments for your tool)</div>
+    <div class="prompt-text">Write 5 different DM responses I can send to someone who commented "<em>[keyword]</em>" on my post asking for my free tool/guide.
+
+Each response should:
+- Feel personal, not automated
+- Deliver the value immediately (include a placeholder for the link)
+- Ask one question to start a conversation
+- Be under 3 sentences
+
+Vary the tone from casual to slightly more professional across the 5 versions.</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-label">🎯 Niche research prompt (run monthly)</div>
+    <div class="prompt-text">I create content for personal brand creators who want to use AI. 
+
+Give me:
+1. The top 5 questions this audience is asking right now
+2. The top 3 misconceptions they have about using AI for content
+3. The most common frustrations they express in comments and forums
+4. 10 content angles I haven't likely covered yet
+5. The emotional state of my audience right now (what are they feeling, fearing, hoping for)
+
+Be specific. No generic answers. Make each point immediately usable as a content idea.</div>
+  </div>
+</section>
+
+<!-- SECTION 3: TOOL STACK -->
+<section class="section" id="tools">
+  <div class="section-label">03 — Tool Stack</div>
+  <h2>The exact 5 tools I use</h2>
+  <p class="section-intro">Not 20 tools. Five. Master these before you add anything else. Adding tools before you've maxed out the basics is just procrastination with a productivity aesthetic.</p>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Claude</div>
+        <div class="tool-price">Free / $20mo</div>
+      </div>
+      <div class="tool-use">Scripting, ideation, captions, DM responses, content strategy. This is the brain of the operation. Every prompt in this toolkit runs through Claude.</div>
+      <div class="tool-tag">Core</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">CapCut</div>
+        <div class="tool-price">Free</div>
+      </div>
+      <div class="tool-use">Editing, auto-captions, trending templates, auto-cut on beats. The fastest Reels editor available. Use it for 90% of your editing.</div>
+      <div class="tool-tag">Editing</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Opus Clip</div>
+        <div class="tool-price">Free / $15mo</div>
+      </div>
+      <div class="tool-use">Automatically turns any long video into short clips. Scores each clip by virality potential. Saves 2–3 hours per repurposing session.</div>
+      <div class="tool-tag">Repurposing</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Beehiiv</div>
+        <div class="tool-price">Free to start</div>
+      </div>
+      <div class="tool-use">Email list that you own permanently. Every lead from your comment CTAs flows here. Your safety net when Instagram shifts the algorithm.</div>
+      <div class="tool-tag">Email</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Notion AI</div>
+        <div class="tool-price">Free / $10mo</div>
+      </div>
+      <div class="tool-use">Content calendar, script storage, idea vault, weekly planning. Everything organized in one place. AI helps summarize and reorganize instantly.</div>
+      <div class="tool-tag">Organization</div>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top: 32px;">
+    <div class="highlight-title">⚡ One tool to add when you're ready to automate DMs</div>
+    <p><strong style="color: var(--white);">ManyChat or LinkDM</strong> — connects to Instagram's official API. Someone comments your keyword, they automatically get your Beehiiv link in their DMs within seconds. This is the automation that makes the comment CTA strategy scale without you manually sending hundreds of DMs. Set it up once, runs forever.</p>
+  </div>
+</section>
+
+<!-- SECTION 4: WEEKLY SCHEDULE -->
+<section class="section" id="schedule">
+  <div class="section-label">04 — Weekly Schedule</div>
+  <h2>The 2-hour week</h2>
+  <p class="section-intro">This is not a content calendar. This is a production schedule. Every day has one job. You do that job and you stop.</p>
+
+  <div class="schedule">
+    <div class="day-card">
+      <div class="day-name">Sun</div>
+      <div class="day-task">Ideate + script all 3 videos with Claude</div>
+    </div>
+    <div class="day-card active">
+      <div class="day-name">Mon</div>
+      <div class="day-task">Film all 3 videos in one batch session</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">Tue</div>
+      <div class="day-task">Edit video 1 + write caption with Claude. Post.</div>
+    </div>
+    <div class="day-card active">
+      <div class="day-name">Wed</div>
+      <div class="day-task">Engage comments + DMs for 20 min. Stories only.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">Thu</div>
+      <div class="day-task">Edit video 2. Post. Repurpose video 1 with Opus Clip.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">Fri</div>
+      <div class="day-task">Edit video 3. Post. Check analytics — what worked?</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">Sat</div>
+      <div class="day-task">Rest. No posting. Note one idea that came to mind naturally.</div>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top: 32px;">
+    <div class="highlight-title">🔑 The rule that makes this sustainable</div>
+    <p>Sunday's 45-minute session is the only session where you make decisions. Every other day you're just executing. Decision fatigue is what kills consistency — not laziness. Remove all decisions except "what do I film" from your weekly workflow and you'll post consistently for months.</p>
+  </div>
+</section>
+
+<!-- SECTION 5: REPURPOSING -->
+<section class="section" id="repurpose">
+  <div class="section-label">05 — Repurposing</div>
+  <h2>One video → 8 pieces of content</h2>
+  <p class="section-intro">The creators who look like they post constantly don't work harder. They repurpose smarter. Here's exactly how one video becomes a week of content across platforms.</p>
+
+  <div class="steps">
+    <div class="step" data-num="1">
+      <div class="step-header">
+        <div class="step-icon">🎥</div>
+        <div>
+          <div class="step-title">Original Instagram Reel</div>
+          <div class="step-time">The source content</div>
+        </div>
+      </div>
+      <p class="step-body">This is your primary piece. Optimized for Instagram. Hooks, captions, hashtags all written for Reels algorithm. This is the only piece you create from scratch.</p>
+    </div>
+
+    <div class="step" data-num="2">
+      <div class="step-header">
+        <div class="step-icon">📱</div>
+        <div>
+          <div class="step-title">Cross-post to TikTok + YouTube Shorts</div>
+          <div class="step-time">⏱ 5 min</div>
+        </div>
+      </div>
+      <p class="step-body">Same video, different caption. Run the repurposing prompt through Claude to get platform-specific captions. TikTok gets a slightly more casual version. Shorts gets the same caption with #Shorts added. Don't re-edit the video.</p>
+    </div>
+
+    <div class="step" data-num="3">
+      <div class="step-header">
+        <div class="step-icon">🎞️</div>
+        <div>
+          <div class="step-title">Turn it into a carousel</div>
+          <div class="step-time">⏱ 15 min</div>
+        </div>
+      </div>
+      <p class="step-body">Take the key points from your script. Run the carousel prompt below. Design 6–8 slides in Canva. This is a completely different format that reaches people who don't watch videos.</p>
+      <div class="prompt-block">
+        <div class="prompt-label">📋 Carousel conversion prompt</div>
+        <div class="prompt-text">Turn this video script into a 8-slide Instagram carousel:
+
+<em>[paste your script]</em>
+
+Slide structure:
+- Slide 1: Hook slide — bold statement, makes them swipe
+- Slides 2–6: One key point per slide, max 2 sentences each
+- Slide 7: The big takeaway — one sentence summary
+- Slide 8: CTA — tell them to save this and follow for more
+
+Make each slide work standalone. Short sentences. Big ideas.</div>
+      </div>
+    </div>
+
+    <div class="step" data-num="4">
+      <div class="step-header">
+        <div class="step-icon">📖</div>
+        <div>
+          <div class="step-title">Story sequence</div>
+          <div class="step-time">⏱ 10 min</div>
+        </div>
+      </div>
+      <p class="step-body">5-story sequence that teases the video content, drives them to watch it, and collects engagement. Run the prompt, drop into Canva stories template, post.</p>
+    </div>
+
+    <div class="step" data-num="5">
+      <div class="step-header">
+        <div class="step-icon">📧</div>
+        <div>
+          <div class="step-title">Email newsletter</div>
+          <div class="step-time">⏱ 10 min</div>
+        </div>
+      </div>
+      <p class="step-body">Once a week, one email to your Beehiiv list. It's 3–4 paragraphs max. Expand on the week's best video, add one thing you couldn't fit in 60 seconds, link to the video. This is where your list starts trusting you at a deeper level than social media allows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: LAUNCH CHECKLIST -->
+<section class="section" id="checklist">
+  <div class="section-label">06 — Checklist</div>
+  <h2>Your launch checklist</h2>
+  <p class="section-intro">Everything you need set up before you post your first piece of content. Do this once and never think about setup again.</p>
+
+  <div class="checklist">
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Beehiiv account set up</strong> — signup page live, connected to this toolkit as the lead magnet</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Instagram bio updated</strong> — one line saying who you help, one line directing to the free toolkit, link in bio</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Linktree set up</strong> — Beehiiv link + TikTok profile. Nothing else.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Claude account created</strong> — context prompt saved as a custom instruction so you don't have to paste it every session</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>CapCut installed</strong> — default caption style set, auto-cut enabled</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Affiliate links applied for</strong> — Claude, Beehiiv, Opus Clip, CapCut Pro, Notion. All 5 in the first week.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>First video filmed</strong> — it doesn't have to be perfect. It has to exist.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>ManyChat or LinkDM set up</strong> — comment keyword trigger connected. Automates the DM sending for your comment CTAs.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Notion content calendar created</strong> — 4-week grid, each week has 3 video slots. Fill Sunday, execute all week.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Now stop reading.<br>Go build something.</h2>
+  <p>The system only works if you ship the first video. Everything in this toolkit is useless until that happens.</p>
+  <a href="#system" class="cta-btn">Start with Step 1 →</a>
+</section>
+
+</body>
+</html>
